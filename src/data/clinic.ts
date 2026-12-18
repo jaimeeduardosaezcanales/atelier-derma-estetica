@@ -1,54 +1,53 @@
+// Todo es ficticio: profesional, zonas, valores y horas son de ejemplo.
 export const CLINIC = {
-  doctor: "Dra. Valentina Errázuriz",
-  specialty: "Medicina Estética Facial & Dermatología Clínica",
-  address: "Av. Nueva Costanera 3920, Vitacura",
-  tenantSlug: "atelier-derma",
+  doctor: "Dra. Valentina",
+  area: "Vitacura, Santiago",
   abonoMontoClp: 15000,
 } as const;
 
-export interface TreatmentOption {
-  id: string;
-  name: string;
-  category: string;
-  durationMin: number;
-  estimatedFromClp: number;
-  summary: string;
-}
+export const ZONES = [
+  {
+    id: "mirada",
+    label: "Frente y mirada",
+    treatment: "Toxina botulínica",
+    fromClp: 240000,
+    minutes: 35,
+    talk: "Qué gestos quieres conservar al levantar las cejas o sonreír.",
+    expect: "El cambio es gradual y temporal. Puede haber marcas pequeñas en los puntos de aplicación.",
+  },
+  {
+    id: "piel",
+    label: "Piel y firmeza",
+    treatment: "Bioestimuladores de colágeno",
+    fromClp: 390000,
+    minutes: 45,
+    talk: "Cómo sientes tu piel hoy y qué cuidados ya usas en casa.",
+    expect: "Suele requerir más de una sesión. La respuesta varía según cada persona.",
+  },
+  {
+    id: "labios",
+    label: "Labios",
+    treatment: "Ácido hialurónico",
+    fromClp: 290000,
+    minutes: 45,
+    talk: "Si buscas hidratación, contorno o volumen, y cuánto.",
+    expect: "Es común que haya hinchazón o moretones los primeros días.",
+  },
+  {
+    id: "contorno",
+    label: "Mentón y mandíbula",
+    treatment: "Armonización con ácido hialurónico",
+    fromClp: 340000,
+    minutes: 45,
+    talk: "Cómo ves tu perfil y de qué lado te fotografías.",
+    expect: "Puede haber sensibilidad unos días. La duración depende de cada caso.",
+  },
+] as const;
 
-export const TREATMENTS: TreatmentOption[] = [
-  {
-    id: "evaluacion-facial",
-    name: "Evaluación Médica Facial 3D",
-    category: "Diagnóstico",
-    durationMin: 40,
-    estimatedFromClp: 15000,
-    summary: "Diagnóstico dermatológico y plan de armonización natural. Abono 100% descontable del procedimiento.",
-  },
-  {
-    id: "toxina-botulinica",
-    name: "Toxina Botulínica (3 Zonas)",
-    category: "Expresión Natural",
-    durationMin: 35,
-    estimatedFromClp: 240000,
-    summary: "Suaviza líneas de frente, entrecejo y patas de gallo preservando movilidad natural. Incluye control a los 14 días.",
-  },
-  {
-    id: "bioestimuladores",
-    name: "Bioestimuladores de Colágeno",
-    category: "Calidad de Piel",
-    durationMin: 45,
-    estimatedFromClp: 390000,
-    summary: "Firmeza y luminosidad progresiva con productos certificados ISP de máxima trazabilidad.",
-  },
-  {
-    id: "acido-hialuronico",
-    name: "Perfilado Labial & Ácido Hialurónico",
-    category: "Armonización",
-    durationMin: 45,
-    estimatedFromClp: 290000,
-    summary: "Hidratación y simetría facial respetando tus proporciones anatómicas, sin sobrecorrección.",
-  },
-];
+export type ZoneId = (typeof ZONES)[number]["id"];
+
+export const DAYS = ["Martes", "Miércoles", "Jueves"] as const;
+export const HOURS = ["10:00", "11:30", "16:00", "18:30"] as const;
 
 export function formatClp(amount: number) {
   return new Intl.NumberFormat("es-CL", {
