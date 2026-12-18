@@ -1,16 +1,12 @@
-import { Figtree, Gloock } from "next/font/google";
+import { Cormorant_Garamond, Geist } from "next/font/google";
 
-export const fontDisplay = Gloock({
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist", display: "swap" });
+const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-editorial",
   display: "swap",
-  weight: "400",
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
 });
 
-export const fontSans = Figtree({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-export const fontVariables = `${fontDisplay.variable} ${fontSans.variable}`;
+export const fontVariables = `${geist.variable} ${cormorant.variable}`;
